@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply m-0 font-sans text-slate-800 antialiased;
+  }
+
+  .dark body {
+    @apply text-slate-100;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer utilities {
+  .bg-app {
+    background:
+      radial-gradient(circle at 8% 15%, rgba(14, 165, 233, 0.16) 0, transparent 32%),
+      radial-gradient(circle at 90% 2%, rgba(56, 189, 248, 0.16) 0, transparent 35%),
+      radial-gradient(circle at 90% 92%, rgba(15, 118, 110, 0.12) 0, transparent 33%),
+      #f8fafc;
+  }
+
+  .dark .bg-app {
+    background:
+      radial-gradient(circle at 8% 15%, rgba(2, 132, 199, 0.25) 0, transparent 32%),
+      radial-gradient(circle at 90% 2%, rgba(30, 64, 175, 0.2) 0, transparent 35%),
+      radial-gradient(circle at 90% 92%, rgba(13, 148, 136, 0.18) 0, transparent 33%),
+      #020617;
+  }
+}
+
+@media print {
+  .bg-app {
+    background: white !important;
+  }
+
+  .shadow-sm,
+  .shadow-lg,
+  .shadow-2xl {
+    box-shadow: none !important;
+  }
+
+  aside[aria-label="Sidebar navigation"],
+  aside[aria-label="Mobile sidebar"],
+  button,
+  #notifications-panel {
+    display: none !important;
+  }
+
+  header {
+    position: static !important;
+  }
+
+  .lg\:pl-72 {
+    padding-left: 0 !important;
+  }
+
+  table {
+    min-width: 100% !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
